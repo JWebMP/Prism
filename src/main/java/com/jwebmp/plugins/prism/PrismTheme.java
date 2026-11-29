@@ -8,8 +8,7 @@ package com.jwebmp.plugins.prism;
  * or with {@link PrismCodeBlock#setTheme(PrismTheme)} for per-block theming.
  * </p>
  */
-public enum PrismTheme
-{
+public enum PrismTheme {
     /**
      * Default PrismJS theme
      */
@@ -53,8 +52,7 @@ public enum PrismTheme
 
     private final String cssFileName;
 
-    PrismTheme(String cssFileName)
-    {
+    PrismTheme(String cssFileName) {
         this.cssFileName = cssFileName;
     }
 
@@ -63,8 +61,7 @@ public enum PrismTheme
      *
      * @return the theme CSS file name
      */
-    public String getCssFileName()
-    {
+    public String getCssFileName() {
         return cssFileName;
     }
 
@@ -73,15 +70,12 @@ public enum PrismTheme
      *
      * @return the full CSS import path
      */
-    public String getCssImportPath()
-    {
+    public String getCssImportPath() {
         return "prismjs/themes/" + cssFileName + ".css";
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return cssFileName;
     }
 }
-

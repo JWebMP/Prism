@@ -25,4 +25,3 @@
  * @see <a href="https://prismjs.com/">PrismJS</a>
  */
 package com.jwebmp.plugins.prism;
-

@@ -9,14 +9,26 @@ module com.jwebmp.plugins.prism {
     requires static com.jwebmp.core.angular;
     requires transitive com.jwebmp.client;
     requires transitive com.jwebmp.core;
-
     requires static lombok;
 
-    provides com.jwebmp.core.services.IPageConfigurator with com.jwebmp.plugins.prism.config.PrismPageConfigurator;
-    provides IGuiceScanModuleInclusions with PrismInclusionModule;
+    provides com.jwebmp.core.services.IPageConfigurator with
+            com.jwebmp.plugins.prism.config.PrismPageConfigurator;
+    provides IGuiceScanModuleInclusions with
+            PrismInclusionModule;
 
-    opens com.jwebmp.plugins.prism to tools.jackson.databind, com.google.guice, com.jwebmp.core, com.jwebmp.core.angular;
-    opens com.jwebmp.plugins.prism.config to tools.jackson.databind, com.google.guice, com.jwebmp.core, com.jwebmp.core.angular;
-    opens com.jwebmp.plugins.prism.implementations to tools.jackson.databind, com.google.guice, com.jwebmp.core, com.jwebmp.core.angular;
+    opens com.jwebmp.plugins.prism to
+            tools.jackson.databind,
+            com.google.guice,
+            com.jwebmp.core,
+            com.jwebmp.core.angular;
+    opens com.jwebmp.plugins.prism.config to
+            tools.jackson.databind,
+            com.google.guice,
+            com.jwebmp.core,
+            com.jwebmp.core.angular;
+    opens com.jwebmp.plugins.prism.implementations to
+            tools.jackson.databind,
+            com.google.guice,
+            com.jwebmp.core,
+            com.jwebmp.core.angular;
 }
-

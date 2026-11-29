@@ -16,8 +16,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class PrismOptions<J extends PrismOptions<J>> extends JavaScriptPart<J>
-{
+public class PrismOptions<J extends PrismOptions<J>> extends JavaScriptPart<J> {
     /**
      * The default language for code blocks when not explicitly set.
      */
@@ -36,8 +35,7 @@ public class PrismOptions<J extends PrismOptions<J>> extends JavaScriptPart<J>
     /**
      * Creates default prism options.
      */
-    public PrismOptions()
-    {
+    public PrismOptions() {
         // Default constructor
     }
 
@@ -47,8 +45,7 @@ public class PrismOptions<J extends PrismOptions<J>> extends JavaScriptPart<J>
      * @param language    the default language
      * @param lineNumbers whether to show line numbers
      */
-    public PrismOptions(PrismLanguage language, boolean lineNumbers)
-    {
+    public PrismOptions(PrismLanguage language, boolean lineNumbers) {
         this.language = language != null ? language.getLanguageCode() : null;
         this.lineNumbers = lineNumbers;
     }
@@ -60,8 +57,7 @@ public class PrismOptions<J extends PrismOptions<J>> extends JavaScriptPart<J>
      * @return this options instance for chaining
      */
     @SuppressWarnings("unchecked")
-    public J setTheme(PrismTheme theme)
-    {
+    public J setTheme(PrismTheme theme) {
         this.theme = theme != null ? theme.getCssFileName() : null;
         return (J) this;
     }
@@ -73,10 +69,8 @@ public class PrismOptions<J extends PrismOptions<J>> extends JavaScriptPart<J>
      * @return this options instance for chaining
      */
     @SuppressWarnings("unchecked")
-    public J setLanguage(PrismLanguage language)
-    {
+    public J setLanguage(PrismLanguage language) {
         this.language = language != null ? language.getLanguageCode() : null;
         return (J) this;
     }
 }
-

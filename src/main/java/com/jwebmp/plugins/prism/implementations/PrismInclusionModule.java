@@ -13,14 +13,11 @@ import java.util.Set;
  * {@code META-INF/services/com.guicedee.client.services.config.IGuiceScanModuleInclusions} file.
  * </p>
  */
-public class PrismInclusionModule implements IGuiceScanModuleInclusions<PrismInclusionModule>
-{
+public class PrismInclusionModule implements IGuiceScanModuleInclusions<PrismInclusionModule> {
     @Override
-    public @NotNull Set<String> includeModules()
-    {
+    public @NotNull Set<String> includeModules() {
         Set<String> set = new HashSet<>();
         set.add("com.jwebmp.plugins.prism");
         return set;
     }
 }
-

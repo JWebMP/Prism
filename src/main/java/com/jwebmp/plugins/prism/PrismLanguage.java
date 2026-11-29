@@ -7,8 +7,7 @@ package com.jwebmp.plugins.prism;
  * of the {@code <ngx-prism>} Angular component.
  * </p>
  */
-public enum PrismLanguage
-{
+public enum PrismLanguage {
     /**
      * Markup (HTML/XML)
      */
@@ -196,8 +195,7 @@ public enum PrismLanguage
 
     private final String languageCode;
 
-    PrismLanguage(String languageCode)
-    {
+    PrismLanguage(String languageCode) {
         this.languageCode = languageCode;
     }
 
@@ -206,15 +204,12 @@ public enum PrismLanguage
      *
      * @return the language code used by PrismJS
      */
-    public String getLanguageCode()
-    {
+    public String getLanguageCode() {
         return languageCode;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return languageCode;
     }
 }
-

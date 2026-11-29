@@ -39,12 +39,12 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-@ComponentInformation(name = "PrismJS Code Block",
-        description = "Syntax highlighted code block using PrismJS. " +
-                "Renders standard pre/code HTML that PrismJS highlights in the browser.",
+@ComponentInformation(
+        name = "PrismJS Code Block",
+        description = "Syntax highlighted code block using PrismJS. "
+                + "Renders standard pre/code HTML that PrismJS highlights in the browser.",
         url = "https://prismjs.com/")
-public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> implements INgComponent<J>
-{
+public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> implements INgComponent<J> {
     /**
      * The source code to highlight.
      */
@@ -63,8 +63,7 @@ public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> im
     /**
      * Creates an empty prism code block.
      */
-    public PrismCodeBlock()
-    {
+    public PrismCodeBlock() {
         setTag("pre");
     }
 
@@ -74,8 +73,7 @@ public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> im
      * @param code     the source code to highlight
      * @param language the programming language for syntax highlighting
      */
-    public PrismCodeBlock(@NotNull String code, @NotNull PrismLanguage language)
-    {
+    public PrismCodeBlock(@NotNull String code, @NotNull PrismLanguage language) {
         this();
         this.code = code;
         this.language = language;
@@ -88,8 +86,7 @@ public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> im
      * @param language the programming language for syntax highlighting
      * @return a configured PrismCodeBlock instance
      */
-    public static PrismCodeBlock<?> of(@NotNull String code, @NotNull PrismLanguage language)
-    {
+    public static PrismCodeBlock<?> of(@NotNull String code, @NotNull PrismLanguage language) {
         return new PrismCodeBlock<>(code, language);
     }
 
@@ -100,8 +97,7 @@ public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> im
      * @param language the programming language for syntax highlighting
      * @return a configured PrismCodeBlock instance with line numbers
      */
-    public static PrismCodeBlock<?> withLineNumbers(@NotNull String code, @NotNull PrismLanguage language)
-    {
+    public static PrismCodeBlock<?> withLineNumbers(@NotNull String code, @NotNull PrismLanguage language) {
         PrismCodeBlock<?> block = new PrismCodeBlock<>(code, language);
         block.setLineNumbers(true);
         return block;
@@ -114,19 +110,15 @@ public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> im
      * @param language the programming language for syntax highlighting
      * @return a configured PrismCodeBlock instance
      */
-    public static PrismCodeBlock<?> inline(@NotNull String code, @NotNull PrismLanguage language)
-    {
+    public static PrismCodeBlock<?> inline(@NotNull String code, @NotNull PrismLanguage language) {
         return new PrismCodeBlock<>(code, language);
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             // PrismJS line-numbers plugin: add class to <pre>
-            if (lineNumbers != null && lineNumbers)
-            {
+            if (lineNumbers != null && lineNumbers) {
                 addClass("line-numbers");
             }
 
@@ -136,8 +128,7 @@ public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> im
 
             var codeElement = new DivSimple<>();
             codeElement.setTag("code");
-            if (!langClass.isEmpty())
-            {
+            if (!langClass.isEmpty()) {
                 codeElement.addClass(langClass);
             }
             codeElement.setText(escapedCode);
@@ -152,19 +143,16 @@ public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> im
      * @param input the raw string to escape
      * @return the HTML-escaped string
      */
-    private String escapeHtml(String input)
-    {
-        if (input == null)
-        {
+    private String escapeHtml(String input) {
+        if (input == null) {
             return "";
         }
         return input.replace("&", "&amp;")
-                    .replace("<", "&lt;")
-                    .replace(">", "&gt;")
-                    .replace("\"", "&quot;")
-                    .replace("'", "&#39;")
-                    .replace("{", "&#123;")
-                    .replace("}", "&#125;");
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;")
+                .replace("'", "&#39;")
+                .replace("{", "&#123;")
+                .replace("}", "&#125;");
     }
 }
-

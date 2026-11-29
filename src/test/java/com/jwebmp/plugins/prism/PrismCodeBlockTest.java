@@ -7,34 +7,29 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Tests for the PrismJS plugin components.
  */
-public class PrismCodeBlockTest
-{
+public class PrismCodeBlockTest {
     @Test
-    void testDefaultConstruction()
-    {
+    void testDefaultConstruction() {
         PrismCodeBlock<?> block = new PrismCodeBlock<>();
         assertNotNull(block);
     }
 
     @Test
-    void testConstructionWithCodeAndLanguage()
-    {
+    void testConstructionWithCodeAndLanguage() {
         PrismCodeBlock<?> block = new PrismCodeBlock<>("System.out.println(\"Hello\");", PrismLanguage.Java);
         assertEquals("System.out.println(\"Hello\");", block.getCode());
         assertEquals(PrismLanguage.Java, block.getLanguage());
     }
 
     @Test
-    void testFactoryMethodOf()
-    {
+    void testFactoryMethodOf() {
         PrismCodeBlock<?> block = PrismCodeBlock.of("const x = 42;", PrismLanguage.TypeScript);
         assertEquals("const x = 42;", block.getCode());
         assertEquals(PrismLanguage.TypeScript, block.getLanguage());
     }
 
     @Test
-    void testFactoryMethodWithLineNumbers()
-    {
+    void testFactoryMethodWithLineNumbers() {
         PrismCodeBlock<?> block = PrismCodeBlock.withLineNumbers("SELECT * FROM users;", PrismLanguage.Sql);
         assertEquals("SELECT * FROM users;", block.getCode());
         assertEquals(PrismLanguage.Sql, block.getLanguage());
@@ -42,16 +37,14 @@ public class PrismCodeBlockTest
     }
 
     @Test
-    void testInlineFactory()
-    {
+    void testInlineFactory() {
         PrismCodeBlock<?> block = PrismCodeBlock.inline("npm install", PrismLanguage.Bash);
         assertEquals("npm install", block.getCode());
         assertEquals(PrismLanguage.Bash, block.getLanguage());
     }
 
     @Test
-    void testPrismLanguageCode()
-    {
+    void testPrismLanguageCode() {
         assertEquals("java", PrismLanguage.Java.getLanguageCode());
         assertEquals("typescript", PrismLanguage.TypeScript.getLanguageCode());
         assertEquals("javascript", PrismLanguage.JavaScript.getLanguageCode());
@@ -63,8 +56,7 @@ public class PrismCodeBlockTest
     }
 
     @Test
-    void testPrismThemeCssPath()
-    {
+    void testPrismThemeCssPath() {
         assertEquals("prismjs/themes/prism.css", PrismTheme.Default.getCssImportPath());
         assertEquals("prismjs/themes/prism-okaidia.css", PrismTheme.Okaidia.getCssImportPath());
         assertEquals("prismjs/themes/prism-tomorrow.css", PrismTheme.TomorrowNight.getCssImportPath());
@@ -72,24 +64,21 @@ public class PrismCodeBlockTest
     }
 
     @Test
-    void testPrismOptions()
-    {
+    void testPrismOptions() {
         PrismOptions<?> options = new PrismOptions<>(PrismLanguage.Java, true);
         assertEquals("java", options.getLanguage());
         assertTrue(options.getLineNumbers());
     }
 
     @Test
-    void testPrismOptionsTheme()
-    {
+    void testPrismOptionsTheme() {
         PrismOptions<?> options = new PrismOptions<>();
         options.setTheme(PrismTheme.Okaidia);
         assertEquals("prism-okaidia", options.getTheme());
     }
 
     @Test
-    void testSetters()
-    {
+    void testSetters() {
         PrismCodeBlock<?> block = new PrismCodeBlock<>();
         block.setCode("hello world");
         block.setLanguage(PrismLanguage.Python);
@@ -100,4 +89,3 @@ public class PrismCodeBlockTest
         assertTrue(block.getLineNumbers());
     }
 }
-
