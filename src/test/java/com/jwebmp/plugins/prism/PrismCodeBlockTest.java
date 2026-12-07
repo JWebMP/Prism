@@ -2,6 +2,8 @@ package com.jwebmp.plugins.prism;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.regex.Pattern;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -34,6 +36,27 @@ public class PrismCodeBlockTest {
         assertEquals("SELECT * FROM users;", block.getCode());
         assertEquals(PrismLanguage.Sql, block.getLanguage());
         assertTrue(block.getLineNumbers());
+    }
+
+    @Test
+    void testRendersEscapedCodeWithLanguageAndLineNumbers() {
+        PrismCodeBlock<?> block = PrismCodeBlock.withLineNumbers("<p>A & B</p>", PrismLanguage.Html);
+        String html = block.toString(true);
+
+        Pattern codeBlock = Pattern.compile(
+                "<pre\\b[^>]*\\sclass=\"line-numbers\"[^>]*>\\s*"
+                        + "<code\\b[^>]*\\sclass=\"language-html\"[^>]*>\\s*"
+                        + "&lt;p&gt;A &amp; B&lt;/p&gt;\\s*</code>\\s*</pre>");
+        assertTrue(codeBlock.matcher(html).find(), () -> html);
+    }
+
+    @Test
+    void testRendersEmptyCode() {
+        String html = PrismCodeBlock.of("", PrismLanguage.Java).toString(true);
+
+        Pattern emptyCodeBlock = Pattern.compile(
+                "<pre\\b[^>]*>\\s*<code\\b[^>]*\\sclass=\"language-java\"[^>]*>\\s*</code>\\s*</pre>");
+        assertTrue(emptyCodeBlock.matcher(html).find(), () -> html);
     }
 
     @Test
