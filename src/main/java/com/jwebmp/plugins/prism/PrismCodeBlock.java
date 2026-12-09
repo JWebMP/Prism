@@ -5,8 +5,6 @@ import com.jwebmp.core.base.html.DivSimple;
 import com.jwebmp.core.plugins.ComponentInformation;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
-import lombok.Setter;
-
 /**
  * JWebMP component for PrismJS syntax highlighting.
  * <p>
@@ -38,7 +36,6 @@ import lombok.Setter;
  * @see <a href="https://prismjs.com/">PrismJS</a>
  */
 @Getter
-@Setter
 @ComponentInformation(
         name = "PrismJS Code Block",
         description = "Syntax highlighted code block using PrismJS. "
@@ -154,5 +151,41 @@ public class PrismCodeBlock<J extends PrismCodeBlock<J>> extends DivSimple<J> im
                 .replace("'", "&#39;")
                 .replace("{", "&#123;")
                 .replace("}", "&#125;");
+    }
+
+    /**
+     * Sets the code property: the source code to highlight.
+     *
+     * @param code the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setCode(String code) {
+        this.code = code;
+        return (J) this;
+    }
+
+    /**
+     * Sets the language property: the programming language for syntax highlighting.
+     *
+     * @param language the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLanguage(PrismLanguage language) {
+        this.language = language;
+        return (J) this;
+    }
+
+    /**
+     * Sets the lineNumbers property: whether to display line numbers (requires the PrismJS line-numbers plugin).
+     *
+     * @param lineNumbers the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLineNumbers(Boolean lineNumbers) {
+        this.lineNumbers = lineNumbers;
+        return (J) this;
     }
 }

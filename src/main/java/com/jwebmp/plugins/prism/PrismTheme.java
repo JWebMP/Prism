@@ -3,9 +3,11 @@ package com.jwebmp.plugins.prism;
 /**
  * Enumerates the built-in PrismJS themes available for syntax highlighting styling.
  * <p>
- * Each theme maps to a CSS file shipped with the PrismJS npm package.
+ * Each theme maps to a CSS file shipped with the PrismJS npm package ({@code prismjs/themes/*.css}); the
+ * exceptions are {@link #OneDark} and {@link #OneLight}, which are deprecated because they are not part of
+ * {@code prismjs} 1.30.0 (they come from the separate {@code prism-themes} package).
  * Use with {@link com.jwebmp.plugins.prism.config.PrismPageConfigurator} to configure the default theme,
- * or with {@link PrismCodeBlock#setTheme(PrismTheme)} for per-block theming.
+ * or with {@link PrismOptions#setTheme(PrismTheme)} to record the selected theme.
  * </p>
  */
 public enum PrismTheme {
@@ -43,11 +45,19 @@ public enum PrismTheme {
     SolarizedLight("prism-solarizedlight"),
     /**
      * One Dark theme (popular VSCode theme)
+     *
+     * @deprecated {@code prism-one-dark.css} is not shipped in the {@code prismjs} npm package; add
+     *         {@code prism-themes} yourself if you need it
      */
+    @Deprecated
     OneDark("prism-one-dark"),
     /**
      * One Light theme
+     *
+     * @deprecated {@code prism-one-light.css} is not shipped in the {@code prismjs} npm package; add
+     *         {@code prism-themes} yourself if you need it
      */
+    @Deprecated
     OneLight("prism-one-light");
 
     private final String cssFileName;

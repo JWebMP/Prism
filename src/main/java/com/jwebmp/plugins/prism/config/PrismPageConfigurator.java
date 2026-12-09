@@ -41,8 +41,8 @@ import jakarta.validation.constraints.NotNull;
         pluginCategories = "syntax highlighting, code, prism",
         pluginSubtitle = "PrismJS syntax highlighting rendered as standard "
                 + "pre/code HTML elements — integrated into the JWebMP framework.",
-        pluginGitUrl = "https://github.com/JWebMP/Plugins/Prism",
-        pluginWikiUrl = "https://github.com/JWebMP/Plugins/Prism/wiki",
+        pluginGitUrl = "https://github.com/JWebMP/Prism",
+        pluginWikiUrl = "https://github.com/JWebMP/Prism/wiki",
         pluginOriginalHomepage = "https://prismjs.com/",
         pluginDownloadUrl = "https://mvnrepository.com/artifact/com.jwebmp.plugins/prism",
         pluginIconUrl = "",

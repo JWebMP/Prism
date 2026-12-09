@@ -2,8 +2,6 @@ package com.jwebmp.plugins.prism;
 
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import lombok.Getter;
-import lombok.Setter;
-
 /**
  * Configuration options for PrismJS syntax highlighting.
  * <p>
@@ -15,7 +13,6 @@ import lombok.Setter;
  * @see <a href="https://prismjs.com/">PrismJS</a>
  */
 @Getter
-@Setter
 public class PrismOptions<J extends PrismOptions<J>> extends JavaScriptPart<J> {
     /**
      * The default language for code blocks when not explicitly set.
@@ -71,6 +68,18 @@ public class PrismOptions<J extends PrismOptions<J>> extends JavaScriptPart<J> {
     @SuppressWarnings("unchecked")
     public J setLanguage(PrismLanguage language) {
         this.language = language != null ? language.getLanguageCode() : null;
+        return (J) this;
+    }
+
+    /**
+     * Sets the lineNumbers property: whether to display line numbers by default (requires prismjs line-numbers plugin).
+     *
+     * @param lineNumbers the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLineNumbers(Boolean lineNumbers) {
+        this.lineNumbers = lineNumbers;
         return (J) this;
     }
 }
